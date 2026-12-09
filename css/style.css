@@ -32,6 +32,8 @@ a { color: inherit; }
 
 /* Content */
 main { margin-left: var(--side); padding: 35px 45px 80px 0; }
+.hero { min-height: 1px; }
+.hero:empty { aspect-ratio: 2 / 1; max-height: 82vh; }
 .hero img { width: 100%; max-height: 82vh; object-fit: cover; }
 .about { max-width: 600px; margin: 28px 0 72px; }
 .about p { margin: 0 0 1em; }

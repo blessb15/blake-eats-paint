@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blake Bless</title>
-<meta name="claude:search" content="A minimal artist portfolio website with a fixed sidebar, a hero image, a short about section and a randomly ordered grid of artwork thumbnails. Clicking a work opens a full-screen carousel with more images, title and details. White gallery-style design with placeholder artwork.">
+<meta name="claude:search" content="A minimal artist portfolio website with a fixed sidebar, a hero image, a short about section and a randomly ordered grid of artwork thumbnails. Clicking a work opens a full-screen carousel with more images, title and details. White gallery-style design with placeholder artwork. Content comes from content/works.json, edited through an admin page.">
 <meta name="description" content="Blake Bless – paintings and works on canvas.">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -19,9 +19,7 @@
 </header>
 
 <main>
-  <figure class="hero" style="margin:0">
-    <img src="images/hero.svg" alt="The artist in the studio with recent work" width="2000" height="1100">
-  </figure>
+  <figure class="hero" id="hero" style="margin:0"></figure>
 
   <section class="about" aria-label="About">
     <p class="lead">Blake Bless (b. 1997, Portland OR) lives and works in Sacramento CA.</p>
@@ -43,7 +41,6 @@
   <div class="caption" id="caption" aria-live="polite"></div>
 </div>
 
-<script src="js/works.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="top">
+  <span class="brand">Site admin</span>
+  <nav>
+    <a href="../index.html" target="_blank" rel="noopener">View site</a>
+    <button type="button" class="link" id="signout" hidden>Sign out</button>
+  </nav>
+</header>
+
+<!-- Sign in -->
+<section class="panel" id="signin" hidden>
+  <h1>Sign in</h1>
+  <p>This page saves your changes to the site's GitHub repository, which then updates the live site. Sign in with a GitHub access token that can only edit this one repository.</p>
+  <form id="signin-form">
+    <label for="token">GitHub access token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+    <button type="submit" class="primary">Sign in</button>
+    <p class="msg" id="signin-msg" role="alert"></p>
+  </form>
+  <details class="help">
+    <summary>How to make a token</summary>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Fine-grained tokens → Generate new token</a>.</li>
+      <li>Name it (e.g. "Site admin"), and pick an expiry. When it expires, make a new one and sign in again.</li>
+      <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b id="repo-name"></b>.</li>
+      <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+      <li>Generate the token, copy it, and paste it above.</li>
+    </ol>
+    <p>The token is saved in this browser only, so you sign in once per device. Don't sign in on a shared computer.</p>
+  </details>
+</section>
+
+<!-- Editor -->
+<main id="app" hidden>
+  <p class="msg" id="load-msg" role="alert"></p>
+
+  <section class="panel">
+    <h2>Hero image</h2>
+    <p class="hint">The large image at the top of the home page.</p>
+    <div class="hero-row">
+      <div class="hero-pic" id="hero-pic"></div>
+      <div class="fields">
+        <label class="file primary">Replace hero image<input type="file" accept="image/*" id="hero-file"></label>
+        <label for="hero-alt">Description (for screen readers)</label>
+        <input id="hero-alt" type="text">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="row-head">
+      <h2>Works <span class="count" id="work-count"></span></h2>
+      <button type="button" class="primary" id="add-work">Add a work</button>
+    </div>
+    <p class="hint">Tap a work to edit it. Its first image is the thumbnail on the home page; use the arrows to reorder.</p>
+    <div id="works"></div>
+  </section>
+</main>
+
+<!-- Publish bar -->
+<div class="bar" id="bar" hidden>
+  <span id="bar-msg" role="status">You have unpublished changes.</span>
+  <span class="bar-actions">
+    <button type="button" id="discard">Discard</button>
+    <button type="button" class="primary" id="publish">Publish</button>
+  </span>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

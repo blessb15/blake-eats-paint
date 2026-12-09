@@ -1,4 +1,4 @@
-{
+(async () => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -11,22 +11,39 @@
   let pushed = false;   // whether opening added a history entry
   let lastThumb = null; // thumbnail to return focus to
 
+  // Content: hero and works, edited in the admin page (admin/) or by hand in content/works.json
+  let WORKS = [], hero = null;
+  try {
+    const res = await fetch("content/works.json", { cache: "no-cache" });
+    const data = await res.json();
+    WORKS = (data.works || []).map((w) => ({ ...w, images: (w.images || []).map((i) => typeof i === "string" ? { src: i } : i) }))
+      .filter((w) => w.images.length);
+    hero = data.hero;
+  } catch (e) {
+    grid.innerHTML = '<p class="muted">The work could not be loaded. Please refresh the page.</p>';
+  }
+
+  if (hero && hero.src) {
+    const size = hero.width && hero.height ? ` width="${+hero.width}" height="${+hero.height}"` : "";
+    $("hero").innerHTML = `<img src="${esc(hero.src)}" alt="${esc(hero.alt || "")}"${size}>`;
+  } else $("hero").remove();
+
   // Home grid, in a new random order on every visit
   const shuffled = WORKS.slice();
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  grid.innerHTML = shuffled.map((w) =>
-    `<a href="#${esc(w.id)}" data-id="${esc(w.id)}"><img src="${esc(w.images[0])}" alt="${esc(w.alt || w.title)}" loading="lazy"></a>`
+  if (WORKS.length) grid.innerHTML = shuffled.map((w) =>
+    `<a href="#${esc(w.id)}" data-id="${esc(w.id)}"><img src="${esc(w.images[0].thumb || w.images[0].src)}" alt="${esc(w.alt || w.title)}" loading="lazy"></a>`
   ).join("");
 
   // Carousel
   function open(work) {
     current = work;
     index = 0;
-    track.innerHTML = work.images.map((src, i) =>
-      `<div class="slide"><img src="${esc(src)}" alt="${esc((work.alt || work.title) + (work.images.length > 1 ? ` – image ${i + 1} of ${work.images.length}` : ""))}"></div>`
+    track.innerHTML = work.images.map((im, i) =>
+      `<div class="slide"><img src="${esc(im.src)}" alt="${esc((work.alt || work.title) + (work.images.length > 1 ? ` – image ${i + 1} of ${work.images.length}` : ""))}"></div>`
     ).join("");
     caption.innerHTML = `<b>${esc(work.title)}</b><br>${(work.details || []).map(esc).join("<br>")}`;
     steps.hidden = work.images.length < 2;
@@ -114,4 +131,4 @@
   }
   window.addEventListener("hashchange", route);
   route();
-}
+})();

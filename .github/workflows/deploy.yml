@@ -1,0 +1,54 @@
+# Deploys the site to S3 + CloudFront on every push to main (including Publish
+# from the admin page), and on demand from the Actions tab ("Run workflow").
+#
+# Dormant until AWS is set up: it skips itself until these repository variables
+# exist (Settings → Secrets and variables → Actions → Variables):
+#   AWS_ROLE_ARN        IAM role GitHub may assume (OIDC), e.g. arn:aws:iam::123456789012:role/site-deploy
+#   AWS_REGION          region of the bucket, e.g. us-west-2
+#   S3_BUCKET           bucket name, e.g. blakebless-site
+#   CLOUDFRONT_DIST_ID  CloudFront distribution id, e.g. E1ABCDEF2GHIJK
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # Images get unique names when uploaded, so browsers may cache them for a long time
+      - name: Upload images
+        run: >
+          aws s3 sync images "s3://${{ vars.S3_BUCKET }}/images" --delete
+          --cache-control "public, max-age=2592000"
+
+      # Pages, styles, scripts and the works list are checked for changes on every visit
+      - name: Upload pages and content
+        run: >
+          aws s3 sync . "s3://${{ vars.S3_BUCKET }}" --delete
+          --exclude "images/*" --exclude ".git/*" --exclude ".github/*"
+          --exclude "README.md" --exclude ".gitignore" --exclude ".gitattributes"
+          --cache-control "no-cache"
+
+      - name: Refresh CloudFront
+        run: >
+          aws cloudfront create-invalidation
+          --distribution-id "${{ vars.CLOUDFRONT_DIST_ID }}" --paths "/*"
