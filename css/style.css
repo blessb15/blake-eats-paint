@@ -1,0 +1,87 @@
+/*
+  VOICE:  quiet, white-walled gallery; the work does the talking
+  IDEA:   a gallery wall with a small printed label beside each piece
+  PICTURE: the artworks themselves, uncaptioned on the grid
+  COLOUR and TYPE: white ground, black text, grey labels; spaced serif name, plain sans body
+  LAYOUT: fixed left sidebar, hero, about, then a loose random grid; carousel overlay per work
+*/
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #111;
+  --grey: #999;
+  --faint: #cfcfcf;
+  --hover: #a9c9f9;
+  --side: 252px;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+/* Sidebar */
+.side { position: fixed; inset: 0 auto 0 0; width: var(--side); padding: 35px; z-index: 10; background: var(--bg); }
+.name { font: 15px/1.3 var(--serif); letter-spacing: 3px; text-transform: uppercase; text-decoration: none; color: var(--ink); }
+.name:hover { color: var(--hover); }
+.nav { list-style: none; margin: 32px 0 0; padding: 0; font-size: 14px; letter-spacing: .5px; line-height: 2; text-transform: uppercase; }
+.nav a { color: var(--grey); text-decoration: none; }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
+
+/* Content */
+main { margin-left: var(--side); padding: 35px 45px 80px 0; }
+.hero img { width: 100%; max-height: 82vh; object-fit: cover; }
+.about { max-width: 600px; margin: 28px 0 72px; }
+.about p { margin: 0 0 1em; }
+.about .lead { font-size: 17px; }
+.text a, .about a { text-decoration: underline; }
+.text a:hover, .about a:hover { background: #ffff00; text-decoration: none; }
+
+/* Grid: masonry-style columns, no captions */
+.grid { columns: 260px; column-gap: 24px; }
+.grid a { display: block; break-inside: avoid; margin-bottom: 24px; cursor: zoom-in; }
+.grid img { width: 100%; transition: opacity .2s; }
+.grid a:hover img, .grid a:focus-visible img { opacity: .82; }
+.grid a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Text pages */
+.text { max-width: 600px; padding-top: 2px; }
+.text h1 { font: 15px/1.6 var(--sans); font-weight: bold; margin: 0 0 1.2em; }
+.text p { margin: 0 0 1.2em; }
+.muted { color: var(--grey); }
+
+/* Carousel overlay */
+.viewer { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.viewer[hidden] { display: none; }
+.viewer:focus { outline: none; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 28px; font-size: 13px; color: var(--grey); }
+.bar button { font: inherit; color: var(--grey); background: none; border: 0; padding: 12px 6px; cursor: pointer; }
+.bar button:hover { color: var(--ink); }
+.bar button:focus-visible { outline: 2px solid var(--ink); }
+.bar button:disabled { opacity: .35; cursor: default; color: var(--grey); }
+.steps[hidden] { display: none; }
+.track { min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; height: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 0 28px; }
+.slide img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: pointer; }
+.caption { padding: 16px 28px 26px; font-size: 13px; line-height: 1.55; color: var(--grey); text-align: center; min-height: 92px; }
+.caption b { color: var(--ink); font-weight: normal; font-style: italic; }
+body.locked { overflow: hidden; }
+
+/* Phones and narrow windows: sidebar becomes a top bar */
+@media (max-width: 700px) {
+  .side { position: static; width: auto; padding: 22px 18px 0; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; }
+  .nav { margin: 0; display: flex; gap: 18px; }
+  main { margin: 0; padding: 22px 18px 60px; }
+  .grid { columns: 2 140px; column-gap: 14px; }
+  .grid a { margin-bottom: 14px; }
+  .bar { padding: 10px 12px; }
+  .slide { padding: 0 12px; }
+  .caption { padding: 12px 16px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid img { transition: none; }
+  .track { scroll-behavior: auto; }
+}

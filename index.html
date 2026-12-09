@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist Name</title>
+<meta name="claude:search" content="A minimal artist portfolio website with a fixed sidebar, a hero image, a short about section and a randomly ordered grid of artwork thumbnails. Clicking a work opens a full-screen carousel with more images, title and details. White gallery-style design with placeholder artwork.">
+<meta name="description" content="Artist Name – paintings and works on paper.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="side">
+  <a class="name" href="index.html">Artist Name</a>
+  <ul class="nav">
+    <li><a href="#work">Work</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</header>
+
+<main>
+  <figure class="hero" style="margin:0">
+    <img src="images/hero.svg" alt="The artist in the studio with recent work" width="2000" height="1100">
+  </figure>
+
+  <section class="about" aria-label="About">
+    <p class="lead">Artist Name (b. 1990, City) lives and works in City.</p>
+    <p>A short paragraph about the work goes here: what you make, what draws you to it, the materials and places that keep coming back. Two to four sentences is plenty; the paintings can say the rest.</p>
+    <p class="muted">Placeholder text and images, to be replaced with your own.</p>
+  </section>
+
+  <section id="work" class="grid" aria-label="Work"></section>
+</main>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Artwork" tabindex="-1" hidden>
+  <div class="bar">
+    <span class="steps" id="steps">
+      <button type="button" id="prev">Previous</button> /
+      <button type="button" id="next">Next image</button>
+      <span id="count"></span>
+    </span>
+    <button type="button" id="close">Close</button>
+  </div>
+  <div class="track" id="track"></div>
+  <div class="caption" id="caption" aria-live="polite"></div>
+</div>
+
+<script src="js/works.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
